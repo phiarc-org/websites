@@ -40,10 +40,16 @@
 }
 
 *:focus-visible {
-    outline-color: var(--focus-color);
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+html {
+    scroll-padding-top: 64px;
 }
 
 body {
+    margin: 0;
     color: var(--primary-color);
     background-color: var(--background-color);
     font-family: sans-serif;
@@ -60,13 +66,9 @@ a {
 
 p {
     line-height: 1.8;
-    margin-bottom: 2em;
+    margin-bottom: 2.7em;
     font-size: medium;
     hyphens: auto;
-}
-
-body {
-    margin: 0;
 }
 
 header {
@@ -111,7 +113,7 @@ header {
 }
 
 main {
-    max-width: 80ch;
+    max-width: 72ch;
     padding-inline: clamp(1rem, 5vw, 4rem);
     margin: 30px auto;
 }
@@ -121,8 +123,24 @@ footer {
     padding-top: 10px;
     font-size: small;
 
-    * {
+    p {
         line-height: normal;
         margin-bottom: 0.5em;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem; /* 上下间距 0.5rem，左右链接间距 1.5rem */
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            min-width: 44px;
+            padding-inline: 0.5rem;
+        }
     }
 }
